@@ -1,41 +1,30 @@
 # Rafael Déciga García
 
-**Detecto ataques en redes Wi-Fi públicas y protejo al usuario solo cuando hace falta.**
+Estudio Ingeniería Telemática en la UPIITA del IPN y soy becario de ingeniería de proyecto en Grupo CISA. Trabajo con Python y visión artificial para identificar autobuses. En mi proyecto terminal investigo cómo proteger una conexión Wi-Fi desde Android.
 
-Estudiante de último año de Ingeniería Telemática en la UPIITA-IPN (Ciudad de México). Mi proyecto terminal es una app Android que vigila la red, reconoce los patrones de un ataque y activa una VPN de forma automática. También trabajo en visión artificial en producción como becario de proyectos en Grupo CISA.
+[LinkedIn](https://www.linkedin.com/in/rafael-deciga-a14495192/) · [Caso de estudio: SARU](https://github.com/Rafadeciga/saru-caso-de-estudio) · [Proyecto terminal: Wi-Fi Guard](https://github.com/Rafadeciga/wifi-guard-android)
 
-## Proyecto principal
+## Visión artificial en Grupo CISA
 
-### [Wi-Fi pública → VPN dinámica](https://github.com/Rafadeciga/wifi-guard-android)
-*Aplicación móvil para la detección y mitigación de ataques en redes Wi-Fi públicas mediante una VPN dinámica* · Proyecto terminal, en desarrollo
+Un autobús puede aparecer en varias imágenes casi idénticas. Si una se usa para entrenar y otra para evaluar, el resultado puede parecer mejor de lo que es. En **SARU** desarrollé un flujo en Python que agrupa las imágenes de cada pasada antes de dividir los datos. También selecciona casos difíciles y compara modelos nuevos con el de referencia.
 
-| Detecta | Observa | Responde |
-|---|---|---|
-| ARP spoofing, DNS spoofing y man-in-the-middle | Latencia y jitter al gateway, DNS frente a DoH y un canario TLS con SPKI fijado | Levanta un túnel WireGuard solo con evidencia suficiente, sin root |
+- El equipo integró el flujo de reentrenamiento y evaluación. Aporté **99 pruebas con pytest** y configuré su ejecución en GitHub Actions.
+- Para revisar números inclinados, trabajé en un visor local que permite girar el recuadro de un dígito sin mover los demás. La propuesta está en revisión y cuenta con **11 pruebas de geometría e interfaz**.
 
-**Los patrones que delatan un ataque:** latencia extra hacia el gateway, respuestas DNS que no coinciden con DoH y un certificado distinto al esperado. Un motor estadístico (Jacobson–Karels, CUSUM y fusión noisy-OR) junta esas señales y decide cuándo pasar de vigilancia a protección.
+[Cómo evaluamos la lectura del número completo](https://github.com/Rafadeciga/saru-caso-de-estudio#cómo-evaluamos-la-lectura)
 
-## También
+## Seguridad Wi-Fi en Android
 
-### [SARU — Sistema Automatizado de Reconocimiento de Unidades](https://github.com/Rafadeciga/saru-caso-de-estudio) · Grupo CISA
-Lee el número económico de los autobuses que entran y salen de un patio, con tres modelos YOLO en cascada sobre una NVIDIA Jetson Orin. Mi parte: el pipeline de reentrenamiento y evaluación de los modelos.
+Una conexión lenta no basta para concluir que hay un ataque. En **Wi-Fi Guard** estudio cómo combinar señales de latencia, DNS y TLS para decidir cuándo activar una VPN WireGuard sin acceso root. Ya ejecuté una simulación del motor de decisión y documenté el diseño de la aplicación. La validación en teléfonos sigue pendiente.
+
+[Diseño y avance del prototipo](https://github.com/Rafadeciga/wifi-guard-android/pull/1)
 
 ## Herramientas
 
-| Área | |
-|---|---|
-| Seguridad y redes | WireGuard · DoH · TLS/SPKI · tcpdump · Linux |
-| Móvil | Android · Kotlin · Java |
-| Visión e IA | YOLO · ByteTrack · TensorRT · NVIDIA Jetson · Roboflow |
-| Código y datos | Python · pytest · PostgreSQL · Docker · Git · LaTeX |
-| Desarrollo con IA | Claude Code (revisión, pruebas y documentación) |
-
----
+- **Desarrollo y pruebas:** Python, pytest, Git, GitHub Actions, JavaScript, Linux y Docker.
+- **Visión artificial y datos:** YOLO, Label Studio, Roboflow y NumPy.
+- **Redes y móvil:** Android, Kotlin, Java, WireGuard y DNS sobre HTTPS.
 
 ## In English
 
-**I detect attacks on public Wi-Fi and protect users only when it's needed.**
-
-Final-year Telematics Engineering student at UPIITA-IPN (Mexico City). **Main project:** a non-root Android app that spots ARP spoofing, DNS spoofing and MITM attacks and turns on a WireGuard VPN automatically. **Also:** project intern at Grupo CISA, working on SARU, a computer-vision system that runs on an NVIDIA Jetson.
-
-[LinkedIn](https://www.linkedin.com/in/rafael-deciga-a14495192/)
+I'm a Telematics Engineering student at UPIITA-IPN in Mexico City and a project engineering intern at Grupo CISA. I built a Python workflow for retraining and evaluating computer vision models, contributed 99 pytest tests and set up CI with GitHub Actions. My Android capstone explores when to activate a WireGuard VPN on public Wi-Fi. Device testing is still ahead.
